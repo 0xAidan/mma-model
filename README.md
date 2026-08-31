@@ -10,6 +10,7 @@ In-house **Data Golf–style** pipeline for UFC: ingest official **[UFC Stats](h
 - **EV & fractional Kelly** helpers
 - **Paginated historical sync** with a resumable cursor (deep backfill over many runs)
 - **Walk-forward backtest** (`mma-model backtest`) — point-in-time evaluation without lookahead
+- **Public research JSON** (`mma-model research publish`) — probabilities and rates for Fight Surface; never picks. See [`docs/research/public-research.md`](docs/research/public-research.md).
 
 ## What you asked for: point-in-time research loop
 
