@@ -1063,6 +1063,32 @@ def main(argv: list[str] | None = None) -> int:
         help="Window slot label recorded in release.json",
     )
 
+    p_research = sub.add_parser(
+        "research",
+        help="Public research JSON (probabilities and rates, never picks)",
+    )
+    research_sub = p_research.add_subparsers(dest="research_cmd", required=True)
+    p_research_publish = research_sub.add_parser(
+        "publish",
+        help="Write public_research_v1 upcoming card + immutable snapshot",
+    )
+    p_research_publish.add_argument(
+        "--output",
+        type=Path,
+        required=True,
+        help="Output root for upcoming-card.json, fighters/, snapshots/",
+    )
+    p_research_publish.add_argument("--database-url", default=None)
+    p_research_publish.add_argument("--event-id", default=None)
+    p_research_publish.add_argument("--snapshot-id", default=None)
+    p_research_grade = research_sub.add_parser(
+        "grade",
+        help="Append CLV grades beside a frozen snapshot (does not rewrite card.json)",
+    )
+    p_research_grade.add_argument("--output", type=Path, required=True)
+    p_research_grade.add_argument("--snapshot-id", required=True)
+    p_research_grade.add_argument("--database-url", default=None)
+
     p_public = sub.add_parser(
         "public",
         help="Public static root asset/JSON coexistence tools (DWCS-502)",
@@ -2950,6 +2976,11 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_OK
         finally:
             engine.dispose()
+
+    if args.cmd == "research":
+        from mma_model.research.command import run_research_command
+
+        return run_research_command(args)
 
     if args.cmd == "public":
         if args.public_cmd != "sync-assets":
